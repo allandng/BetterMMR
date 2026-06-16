@@ -1,0 +1,29 @@
+[package]
+name = "bettermmr"
+version = "0.1.0"
+edition = "2021"
+description = "BetterMMR — ultra-low-latency, lock-free matchmaking engine (MMR + party + ping pools)"
+license = "MIT"
+
+# Zero external dependencies: the entire engine, the Redis RESP client, and the
+# stress harness are built on the standard library alone. This guarantees the
+# service builds and the concurrency tests run fully offline, and removes any
+# unaudited code from the hot path.
+
+[lib]
+name = "bettermmr"
+path = "src/lib.rs"
+
+[[bin]]
+name = "bettermmr"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+
+# The stress test is meaningful only with optimizations on; run it with
+# `cargo test --release`.
+[profile.test]
+opt-level = 2
